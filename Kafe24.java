@@ -16,14 +16,26 @@ public class Kafe24 {
 
         menu(namaPelanggan, isMember, jamKunjung);
 
-        System.out.print("\nMasukkan nomor menu yang ingin anda pesan: ");
-        int pilihanMenu = sc.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin di pesan: ");
-        int banyakItem = sc.nextInt();
-        
-        int totalBayar = hitungTotalHarga24(pilihanMenu, banyakItem);
+        int totalBayar = 0;
+        String lanjut;
+        do {
+            System.out.print("\nMasukkan nomor menu yang ingin anda pesan: ");
+            int pilihanMenu = sc.nextInt();
+            if (pilihanMenu < 1 || pilihanMenu > 6) {
+                System.out.println("Menu tidak tersedia");
+            } else {
+                System.out.print("Masukkan jumlah item yang ingin di pesan: ");
+                int banyakItem = sc.nextInt();
+                sc.nextLine();
+                totalBayar += hitungTotalHarga24(pilihanMenu, banyakItem);
+            }
+            System.out.print("Apakah anda ingin memesan menu lain? (y/n)");
+            lanjut = sc.nextLine();
+
+        } while (lanjut.equalsIgnoreCase("y"));
 
         System.out.println("Total harga untuk pesanan Anda: Rp." + totalBayar);
+
     }
 
     public static void menu(String namaPelanggan, boolean isMember, int jamKunjung) {
