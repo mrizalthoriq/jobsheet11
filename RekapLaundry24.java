@@ -84,13 +84,36 @@ public class RekapLaundry24 {
             totalPendapatan += pendapatan;
             System.out.printf("%-16s: %d kg x Rp%d = Rp%d\n", layanan[i], berat, harga[i], pendapatan);
         }
-        System.out.println("Total pendapatan selama 6 hari: Rp" + totalPendapatan);
+        System.out.println("Total pendapatan selama " + data[0].length + " hari: Rp" + totalPendapatan);
     }
 
     public static void main(String[] args) {
-        String[] layanan = {"Cuci Kering", "Cuci Setrika", "Setrika Saja", "Express"};
-        int[] harga = {5000, 7000, 4000, 10000};
-        String[] hari = {"Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"};
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Masukkan jumlah layanan: ");
+        int jmlLayanan = sc.nextInt();
+        System.out.print("Masukkan jumlah hari: ");
+        int jmlHari = sc.nextInt();
+        sc.nextLine();
+
+        String[] layanan = new String[jmlLayanan];
+        int[] harga = new int[jmlLayanan];
+        String[] hari = new String[jmlHari];
+
+        System.out.println("\n=== INPUT DATA LAYANAN & HARGA ===");
+        for (int i = 0; i < jmlLayanan; i++) {
+            System.out.print("Nama layanan ke-" + (i + 1) + ": ");
+            layanan[i] = sc.nextLine();
+            System.out.print("Harga per kg " + layanan[i] + ": Rp");
+            harga[i] = sc.nextInt();
+            sc.nextLine();
+        }
+
+        System.out.println("\n=== INPUT NAMA HARI ===");
+        for (int j = 0; j < jmlHari; j++) {
+            System.out.print("Nama hari ke-" + (j + 1) + ": ");
+            hari[j] = sc.nextLine();
+        }
 
         int[][] data = inputData(layanan, hari);
         tampilSeluruhData(data, layanan, harga, hari);
@@ -100,5 +123,7 @@ public class RekapLaundry24 {
         System.out.println("Hari tersibuk: " + hari[idxSibuk]);
 
         tampilPendapatan(data, layanan, harga);
+
+        sc.close();
     }
 }
