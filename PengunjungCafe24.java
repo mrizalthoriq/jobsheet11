@@ -2,7 +2,7 @@ package jobsheet11;
 
 public class PengunjungCafe24 {
 
-    static void daftarPengunjung(String... namaPengunjung) {
+    static void daftarPengunjung(String... namaPengunjung, int nomorMeja) {
         System.out.println("Daftar Nama Pengunjung: ");
         // for (int i = 0; i < namaPengunjung.length; i++) {
         //     System.out.println("- " + namaPengunjung[i]);
