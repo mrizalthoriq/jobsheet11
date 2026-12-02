@@ -13,5 +13,6 @@ public class PengunjungCafe24 {
         daftarPengunjung("Ali", "Budi", "Citra");
         daftarPengunjung("Andi");
         daftarPengunjung("Doni", "Eti", "Fahmi", "Galih");
-    }
+        daftarPengunjung();
+    }   
 }
